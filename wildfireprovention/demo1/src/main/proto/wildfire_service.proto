@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ie.nci.wildfire.grpc"; // 你的 Java 包名，可以根据学校要求修改
+option java_outer_classname = "WildfireServiceProto";
+
+package wildfire;
+
+// 1. 定义中央应急响应中心（WERC）的服务接口
+service WildfireEmergencyService {
+    // 双向流式 RPC：传感器不间断上传数据，服务端实时下发警报
+    rpc StreamTelemetry(stream TelemetryRequest) returns (stream AlertResponse);
+}
+
+// 2. 客户端发送的温湿度数据负载
+message TelemetryRequest {
+    string location_id = 1;      // 区域 ID（例如："Zone-A"）
+    double temperature = 2;      // 摄氏度温度
+    double humidity = 3;         // 湿度百分比（0.0 - 100.0）
+    int64 timestamp = 4;         // 毫秒级时间戳
+}
+
+// 3. 服务端回传的火灾风险警报负载
+message AlertResponse {
+    string location_id = 1;      // 受影响的区域 ID
+    double current_risk_score = 2; // 计算出的实时火灾风险得分（0.0 - 100.0）
+    string risk_level = 3;       // 风险等级（例如："SAFE", "WARNING", "CRITICAL"）
+    string message = 4;          // 警报详细描述文本
+    int64 alert_timestamp = 5;   // 警报生成时间戳
+}

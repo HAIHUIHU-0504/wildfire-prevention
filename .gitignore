@@ -1,0 +1,30 @@
+# 编译产物
+# Build output
+target/
+bin/
+out/
+build/
+*.class
+
+# 备份和日志
+# Backup and log files
+*.bak
+*.log
+
+# 本地数据库
+# Local database
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# 系统文件
+# OS files
+.DS_Store
+Thumbs.db
+
+# 工具
+# Tools
+tools/
